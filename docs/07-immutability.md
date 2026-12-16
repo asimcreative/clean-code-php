@@ -195,7 +195,7 @@ $listPrice = new Price(100_000);
 $salePrice = $listPrice->withDiscount(20); // $listPrice is still 100,000
 ```
 
-Calling the constructor from the wither also re-runs validation, so every instance is valid. Readonly properties can only be assigned inside the class scope during construction (or in `__clone`, see the next practice), so `clone $this` followed by an assignment in a wither does not work for readonly classes.
+Calling the constructor from the wither also re-runs validation, so every instance is valid. Do not try `clone $this` followed by an assignment: a readonly property is copied to the clone already initialised, so the assignment throws `Cannot modify readonly property`. PHP 8.3 allows reassignment only inside `__clone()` itself (see the next practice).
 
 ---
 
