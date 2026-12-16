@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Changed
+
+- README: added a "See also" section and a short note near the top that acknowledge [jupeter/clean-code-php](https://github.com/jupeter/clean-code-php), the older and better-known project with a similar name, and state that this guide is independent and not affiliated with it.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

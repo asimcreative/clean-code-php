@@ -1,6 +1,6 @@
 {
   "name": "clean-code-php",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Clean code principles adapted for PHP 8.3 with bad vs good examples: naming, functions, classes, SOLID, error handling, types, immutability, testing, control flow and formatting.",
   "private": true,
   "type": "module",

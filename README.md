@@ -10,6 +10,8 @@
 
 Clean code is code that the next developer can read, change and trust. This guide takes the ideas behind clean code and SOLID and rewrites them for the PHP we write today: strict types, constructor promotion, `readonly` classes, enums, `match`, the null-safe operator, typed class constants and the `#[\Override]` attribute. The examples use everyday domains such as orders, invoices, carts, PKR prices in paisa and Pakistani phone numbers, so they look like code you would actually review.
 
+> **Looking for jupeter/clean-code-php?** That is a different, much older and more widely used project with a similar name. This guide is independent and not affiliated with it. See [See also](#see-also).
+
 ## Table of contents
 
 - [Who this is for](#who-this-is-for)
@@ -21,6 +23,7 @@ Clean code is code that the next developer can read, change and trust. This guid
 - [FAQ](#faq)
 - [Contributing](#contributing)
 - [Credits](#credits)
+- [See also](#see-also)
 - [License](#license)
 - [Author](#author)
 
@@ -200,6 +203,12 @@ Corrections, better examples and new practices are welcome. Read [CONTRIBUTING.m
 ## Credits
 
 The ideas in this guide build on *Clean Code* and *Clean Architecture* by Robert C. Martin, *Refactoring* by Martin Fowler, the [PHP-FIG](https://www.php-fig.org/) standards and the [PHP manual](https://www.php.net/manual/en/). This is an independent work with its own text and examples; it is not affiliated with or endorsed by those authors or publishers.
+
+## See also
+
+- [jupeter/clean-code-php](https://github.com/jupeter/clean-code-php): the well-known adaptation of Robert C. Martin's *Clean Code* for PHP, with many community translations. It existed long before this repository and is much more widely used.
+
+The two share a similar name and topic, but this repository is an independent guide with its own text, structure and examples. It is not a fork, translation or continuation of that project, and it is not affiliated with or endorsed by its authors.
 
 ## License
 
