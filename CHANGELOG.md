@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- 61 clean code practices for PHP 8.3 in 10 chapters, each with a rule, a short explanation and bad vs good code examples: naming, functions, classes and objects, SOLID principles, error handling, types, immutability, testing, control flow and expressions, comments and formatting.
+- Coverage of PHP 8.x features where they make code cleaner: enums, `readonly` properties and classes, `match`, the null-safe operator, DNF types, `never`, typed class constants, `#[\Override]` and deep cloning of readonly properties.
+- Testing chapter using PHPUnit 11 and 12 attributes (`#[Test]`, `#[DataProvider]`, `#[TestWith]`).
+- README with a chapter table, an index linking to every practice and an FAQ.
+- `scripts/check.mjs`: validates required files, relative links and heading anchors, code fences, practice numbering, the Rule / Why / Bad / Good structure, chapter contents lists and README coverage.
+- `scripts/lint-php.mjs`: runs `php -l` on every PHP code block.
+- Unit tests for the shared Markdown helpers (`node --test`).
+- Contributing guide.
