@@ -163,7 +163,7 @@ Most examples are complete PHP files with `declare(strict_types=1);`. Classes th
 
 ## Checks
 
-The repository has no runtime dependencies. With Node.js 22+ and PHP 8.3 on your `PATH`:
+The repository has no runtime dependencies. With Node.js 22+ and PHP 8.3 or newer on your `PATH` (CI runs them on PHP 8.3 and 8.4):
 
 ```bash
 npm test
