@@ -2,6 +2,7 @@
 
 **61 clean code practices for modern PHP 8.3**, each with a one-line rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example. Covers naming, functions, classes, SOLID principles, error handling, types, immutability, testing with PHPUnit, control flow, comments and formatting.
 
+[![CI](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
 [![Practices: 61](https://img.shields.io/badge/practices-61-success.svg)](#table-of-contents)
@@ -162,7 +163,7 @@ Most examples are complete PHP files with `declare(strict_types=1);`. Classes th
 
 ## Checks
 
-The repository has no runtime dependencies. With Node.js 22+ and PHP 8.3 on your `PATH`:
+The repository has no runtime dependencies. With Node.js 22+ and PHP 8.3 or newer on your `PATH` (CI runs them on PHP 8.3 and 8.4):
 
 ```bash
 npm test
