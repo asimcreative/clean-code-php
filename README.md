@@ -1,13 +1,10 @@
 # Clean Code PHP: Principles and Best Practices for PHP 8.3
 
-**61 clean code practices for modern PHP 8.3**, each with a one-line rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example. Covers naming, functions, classes, SOLID principles, error handling, types, immutability, testing with PHPUnit, control flow, comments and formatting.
+Clean Code PHP is a free, open-source guide for PHP developers with **61 clean code practices for modern PHP 8.3**, each with a one-line rule, a short explanation of why it matters, a ❌ bad example and a ✅ good example. It covers naming, functions, classes, SOLID principles, error handling, types, immutability, testing with PHPUnit, control flow, comments and formatting. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
-[![Practices: 61](https://img.shields.io/badge/practices-61-success.svg)](#table-of-contents)
-[![PHP blocks: php -l](https://img.shields.io/badge/code%20blocks-php%20--l%20checked-informational.svg)](#checks)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+**Start reading: [Chapter 1, Naming](docs/01-naming.md)** · Get a local copy: `git clone https://github.com/asimcreative/clean-code-php.git`
+
+[![CI](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/clean-code-php/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php) [![Practices: 61](https://img.shields.io/badge/practices-61-success.svg)](#table-of-contents) [![PHP blocks: php -l](https://img.shields.io/badge/code%20blocks-php%20--l%20checked-informational.svg)](#checks) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Clean code is code that the next developer can read, change and trust. This guide takes the ideas behind clean code and SOLID and rewrites them for the PHP we write today: strict types, constructor promotion, `readonly` classes, enums, `match`, the null-safe operator, typed class constants and the `#[\Override]` attribute. The examples use everyday domains such as orders, invoices, carts, PKR prices in paisa and Pakistani phone numbers, so they look like code you would actually review.
 
@@ -179,22 +176,28 @@ This runs three checks:
 
 ## FAQ
 
-**Is this the same as the book *Clean Code*?**
+### Is this the same as the book *Clean Code*?
+
 No. It is an independent guide inspired by the ideas in the book, written from scratch for PHP 8.3 with new examples. See [Credits](#credits).
 
-**Which PHP version do I need?**
+### Which PHP version do I need?
+
 The examples target PHP 8.3. Most practices apply to PHP 8.1 and 8.2 too; the ones that need 8.3 say so (typed class constants, `#[\Override]`, reinitialising readonly properties in `__clone`). Everything also works on PHP 8.4 and later.
 
-**Does this apply to Laravel or Symfony projects?**
+### Does this apply to Laravel or Symfony projects?
+
 Yes. The practices are framework-independent. Framework features such as Form Requests or Doctrine entities change how you apply them, not whether they apply. For Laravel-specific advice, see [Laravel Best Practices](https://github.com/asimcreative/laravel-best-practices).
 
-**Why are amounts stored in paisa as integers?**
+### Why are amounts stored in paisa as integers?
+
 Floating-point numbers cannot represent most decimal fractions exactly, so `0.1 + 0.2` is not `0.3`. Storing money as an integer number of the smallest unit (paisa for PKR, cents for USD) avoids rounding errors. The examples follow that habit.
 
-**Do the examples run?**
+### Do the examples run?
+
 Every PHP block passes `php -l`, so the syntax is valid PHP 8.3. Classes that a snippet uses but does not define (`Order`, `Cart`, `Customer`) stand for your own code, so most examples are not meant to be executed on their own.
 
-**Can I translate or reuse this guide?**
+### Can I translate or reuse this guide?
+
 Yes, under the MIT license. Please keep the copyright notice and link back to this repository.
 
 ## Contributing
