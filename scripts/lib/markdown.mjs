@@ -120,8 +120,8 @@ export function relativeLinks(markdown) {
 }
 
 /**
- * Extracts fenced code blocks. When `language` is given only blocks with that
- * info string (case-insensitive) are returned.
+ * Extracts fenced code blocks. When `language` is given only blocks in that
+ * language (the first word of the info string, case-insensitive) are returned.
  *
  * @param {string} markdown
  * @param {string} [language]
@@ -133,15 +133,17 @@ export function codeBlocks(markdown, language) {
   let current = null;
   let fence = null;
   lines.forEach((line, i) => {
-    const marker = line.match(/^\s*(```+|~~~+)\s*([\w-]*)\s*$/);
     if (!fence) {
-      if (marker) {
-        fence = marker[1];
-        current = { language: marker[2].toLowerCase(), line: i + 1, code: [] };
+      // The language is the first word of the info string; more words may follow ("```php title").
+      const open = line.match(/^\s*(```+|~~~+)\s*([^\s`]*)/);
+      if (open) {
+        fence = open[1];
+        current = { language: open[2].toLowerCase(), line: i + 1, code: [] };
       }
       return;
     }
-    if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2]) {
+    const close = line.match(/^\s*(```+|~~~+)\s*$/);
+    if (close && close[1][0] === fence[0] && close[1].length >= fence.length) {
       if (!language || current.language === language.toLowerCase()) {
         blocks.push({ language: current.language, line: current.line, code: current.code.join('\n') });
       }
