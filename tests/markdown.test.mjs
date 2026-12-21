@@ -88,6 +88,14 @@ describe('codeBlocks', () => {
     const nested = ['````md', '```php', 'x', '```', '````'].join('\n');
     assert.deepEqual(codeBlocks(nested), [{ language: 'md', line: 1, code: '```php\nx\n```' }]);
   });
+
+  it('reads the language from an info string with more words', () => {
+    const titled = ['```php title="src/Order.php"', '<?php', '```', '', 'Text', '', '```bash', 'npm test', '```'].join('\n');
+    assert.deepEqual(codeBlocks(titled), [
+      { language: 'php', line: 1, code: '<?php' },
+      { language: 'bash', line: 7, code: 'npm test' },
+    ]);
+  });
 });
 
 describe('practices', () => {
