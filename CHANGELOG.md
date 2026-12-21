@@ -4,8 +4,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Added
+
+- Practice 40: a note on `clone` with a property list in PHP 8.5, and why it skips the validation in the constructor.
+
 ### Fixed
 
+- Practice 29: the CSV import example now passes `escape: ''` to `fgetcsv()`. Without it PHP 8.4 and later report a deprecation, and a quoted field that ends in a backslash swallows the fields after it.
 - `npm run lint:php` skipped a PHP example whose opening fence had more than the language in its info string (for example ` ```php title="src/Order.php" `), and read the text after it as code. The language is now the first word of the info string.
 
 ## 1.0.1 - 2026-12-16

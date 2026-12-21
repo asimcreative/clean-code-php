@@ -197,6 +197,8 @@ $salePrice = $listPrice->withDiscount(20); // $listPrice is still 100,000
 
 Calling the constructor from the wither also re-runs validation, so every instance is valid. Do not try `clone $this` followed by an assignment: a readonly property is copied to the clone already initialised, so the assignment throws `Cannot modify readonly property`. PHP 8.3 allows reassignment only inside `__clone()` itself (see the next practice).
 
+PHP 8.5 adds a second argument to `clone` for exactly this case: `return clone($this, ['amountInPaisa' => $amount]);` copies the object and sets the listed properties, readonly ones included, as long as the call is made inside the class. It is handy when an object has many properties, but it does not run the constructor, so the check for a negative price above is skipped. Repeat the validation in the wither, or keep calling the constructor.
+
 ---
 
 ### 41. Deep-clone readonly properties in `__clone`

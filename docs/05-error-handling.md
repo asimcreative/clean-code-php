@@ -293,7 +293,7 @@ function importPrices(PDO $db, string $csvPath): void
     $handle = fopen($csvPath, 'r');
     $db->beginTransaction();
 
-    while (($row = fgetcsv($handle)) !== false) {
+    while (($row = fgetcsv($handle, escape: '')) !== false) {
         updatePrice($db, $row); // may throw
     }
 
@@ -318,7 +318,7 @@ function importPrices(PDO $db, string $csvPath): void
 
     $db->beginTransaction();
     try {
-        while (($row = fgetcsv($handle)) !== false) {
+        while (($row = fgetcsv($handle, escape: '')) !== false) {
             updatePrice($db, $row);
         }
         $db->commit();
@@ -330,6 +330,8 @@ function importPrices(PDO $db, string $csvPath): void
     }
 }
 ```
+
+Pass `escape: ''` to `fgetcsv()`. The default, a backslash, is not part of the CSV format: a quoted field that ends in one, such as `"C:\exports\"`, swallows the fields after it. PHP 8.4 and later also report a deprecation when the argument is missing, because the default will change.
 
 `SplFileObject` closes its file when it goes out of scope, and frameworks offer helpers such as `DB::transaction(fn () => ...)` that commit or roll back for you.
 
